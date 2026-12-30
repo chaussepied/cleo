@@ -9,7 +9,129 @@
     * {
       box-sizing: border-box;
       margin: 0;
-      padding: 0;
+      padding: 0;<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLÉO - Assistant personnel</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5fb;
+  color: #263c73;
+}
+header {
+  background: #263c73;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 30px; }
+header p { margin: 8px 0 0; }
+main {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.chat {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  min-height: 350px;
+  box-shadow: 0 4px 18px #00000012;
+}
+.message {
+  background: #edf2ff;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #ccd3e2;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #263c73;
+  color: white;
+  border: none;
+  padding: 15px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+footer {
+  text-align: center;
+  color: #778096;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CLÉO</h1>
+  <p>Votre assistant personnel intelligent</p>
+</header>
+
+<main>
+  <div class="chat" id="chat">
+    <div class="message">
+      <strong>CLÉO vous accueille</strong><br><br>
+      Bonjour ! Je suis CLÉO.<br>
+      Comment puis-je vous aider aujourd'hui ?
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input id="question" type="text"
+      placeholder="Écrivez votre question ici..."
+      onkeydown="if(event.key==='Enter') envoyer()">
+    <button onclick="envoyer()">Envoyer</button>
+  </div>
+</main>
+
+<footer>
+  © 2026 CLÉO - Tous droits réservés
+</footer>
+
+<script>
+function envoyer() {
+  const champ = document.getElementById("question");
+  const texte = champ.value.trim();
+
+  if (!texte) return;
+
+  const chat = document.getElementById("chat");
+  const message = document.createElement("div");
+  message.className = "message";
+  message.textContent = "Vous : " + texte;
+  chat.appendChild(message);
+
+  const reponse = document.createElement("div");
+  reponse.className = "message";
+  reponse.textContent =
+    "Merci pour votre question ! CLÉO sera bientôt connecté à son intelligence artificielle.";
+  chat.appendChild(reponse);
+
+  champ.value = "";
+}
+</script>
+
+</body>
+</html>
     }
 
     body {
