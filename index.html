@@ -1,48 +1,89 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CLÉO – Votre assistant personnel</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;<!DOCTYPE html>
-<html lang="fr">
-<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CLÉO - Assistant personnel</title>
+<title>CLÉO – Votre assistant personnel</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
+  padding: 0;
+}
+
+body {
   font-family: Arial, sans-serif;
-  background: #f2f5fb;
+  background: #f1f6ff;
   color: #263c73;
 }
+
 header {
-  background: #263c73;
-  color: white;
-  padding: 22px;
+  background: white;
+  padding: 25px 15px;
   text-align: center;
 }
-header h1 { margin: 0; font-size: 30px; }
-header p { margin: 8px 0 0; }
+
+.logo {
+  font-size: 42px;
+  font-weight: bold;
+  color: #1769d2;
+  letter-spacing: 3px;
+}
+
+.hero {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 45px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 18px;
+}
+
+.hero h1 {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: #65728c;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+button {
+  background: #1769d2;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1054ad;
+}
+
 main {
   max-width: 750px;
-  margin: 35px auto;
+  margin: 30px auto;
   padding: 20px;
 }
-.chat {
+
+.chat, .services, .premium {
   background: white;
   border-radius: 15px;
   padding: 25px;
-  min-height: 350px;
-  box-shadow: 0 4px 18px #00000012;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 18px #0000000c;
 }
+
+.chat h2, .services h2, .premium h2 {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
 .message {
   background: #edf2ff;
   padding: 16px;
@@ -50,81 +91,126 @@ main {
   margin-bottom: 15px;
   line-height: 1.5;
 }
+
 .input-area {
   display: flex;
   gap: 10px;
   margin-top: 20px;
 }
+
 input {
   flex: 1;
   min-width: 0;
-  padding: 15px;
+  padding: 14px;
   border: 1px solid #ccd3e2;
   border-radius: 8px;
   font-size: 16px;
 }
-button {
-  background: #263c73;
-  color: white;
-  border: none;
-  padding: 15px 22px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 16px;
+
+.services p {
+  line-height: 1.8;
+  margin-bottom: 10px;
 }
+
+.premium {
+  text-align: center;
+}
+
+.price {
+  font-size: 30px;
+  color: #1769d2;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
 footer {
   text-align: center;
   color: #778096;
-  padding: 20px;
+  padding: 25px;
+}
+
+@media (max-width: 550px) {
+  .input-area {
+    flex-direction: column;
+  }
+  .hero h1 {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>CLÉO</h1>
+  <div class="logo">CLÉO</div>
   <p>Votre assistant personnel intelligent</p>
 </header>
 
-<main>
-  <div class="chat" id="chat">
-    <div class="message">
-      <strong>CLÉO vous accueille</strong><br><br>
-      Bonjour ! Je suis CLÉO.<br>
-      Comment puis-je vous aider aujourd'hui ?
-    </div>
-  </div>
+<section class="hero">
+  <h1>Bienvenue chez CLÉO</h1>
+  <p>
+    Votre assistant personnel pour vous accompagner,
+    répondre à vos questions et simplifier votre quotidien.
+  </p>
+  <button onclick="document.getElementById('espace').scrollIntoView({behavior:'smooth'})">
+    Commencer
+  </button>
+</section>
 
-  <div class="input-area">
-    <input id="question" type="text"
-      placeholder="Écrivez votre question ici..."
-      onkeydown="if(event.key==='Enter') envoyer()">
-    <button onclick="envoyer()">Envoyer</button>
-  </div>
+<main>
+
+  <section class="chat" id="espace">
+    <h2>Votre espace CLÉO</h2>
+    <div class="message" id="chat">
+      Bonjour ! Je suis CLÉO. Comment puis-je vous aider aujourd'hui ?
+    </div>
+
+    <div class="input-area">
+      <input id="question" type="text" placeholder="Écrivez votre question...">
+      <button onclick="envoyer()">Envoyer</button>
+    </div>
+  </section>
+
+  <section class="services">
+    <h2>Pourquoi choisir CLÉO ?</h2>
+    <p>✓ Un assistant personnel simple à utiliser.</p>
+    <p>✓ Une aide pour vos questions du quotidien.</p>
+    <p>✓ Un espace accessible depuis votre ordinateur ou téléphone.</p>
+  </section>
+
+  <section class="premium">
+    <h2>Découvrez CLÉO Premium</h2>
+    <p>Profitez de toutes les possibilités de votre assistant personnel.</p>
+    <div class="price">9,99 € / mois</div>
+    <p>Sans engagement – Résiliation à tout moment</p>
+    <br>
+    <button onclick="alert('CLÉO Premium arrive bientôt !')">
+      Passer à Premium
+    </button>
+  </section>
+
 </main>
 
 <footer>
-  © 2026 CLÉO - Tous droits réservés
+  © 2026 CLÉO – Tous droits réservés
 </footer>
 
 <script>
 function envoyer() {
   const champ = document.getElementById("question");
-  const texte = champ.value.trim();
-
-  if (!texte) return;
-
   const chat = document.getElementById("chat");
-  const message = document.createElement("div");
-  message.className = "message";
-  message.textContent = "Vous : " + texte;
-  chat.appendChild(message);
+  const question = champ.value.trim();
 
-  const reponse = document.createElement("div");
-  reponse.className = "message";
-  reponse.textContent =
-    "Merci pour votre question ! CLÉO sera bientôt connecté à son intelligence artificielle.";
-  chat.appendChild(reponse);
+  if (question === "") {
+    alert("Veuillez écrire une question.");
+    return;
+  }
+
+  chat.innerHTML =
+    "<strong>Vous :</strong> " + question +
+    "<br><br><strong>CLÉO :</strong> Merci pour votre question ! " +
+    "La connexion à l'intelligence artificielle sera bientôt disponible.";
 
   champ.value = "";
 }
@@ -132,111 +218,3 @@ function envoyer() {
 
 </body>
 </html>
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6fb;
-      color: #20283b;
-    }
-
-    header {
-      background: #263c73;
-      color: white;
-      padding: 25px 8%;
-    }
-
-    header h1 {
-      font-size: 30px;
-      letter-spacing: 2px;
-    }
-
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 50px 20px;
-    }
-
-    .hero h2 {
-      font-size: 42px;
-      color: #263c73;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: 19px;
-      line-height: 1.6;
-      max-width: 600px;
-      margin-bottom: 30px;
-      color: #596579;
-    }
-
-    .button {
-      display: inline-block;
-      background: #263c73;
-      color: white;
-      padding: 15px 32px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 17px;
-    }
-
-    .button:hover {
-      background: #38549a;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #778096;
-      font-size: 14px;
-    }
-
-    @media (max-width: 600px) {
-      .hero h2 {
-        font-size: 32px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <header>
-    <h1>CLÉO</h1>
-  </header>
-
-  <main class="hero">
-    <h2>Bienvenue chez CLÉO</h2>
-
-    <p>
-      Découvrez CLÉO, votre nouvel espace numérique.
-      Une application SaaS conçue pour vous accompagner
-      et simplifier votre quotidien.
-    </p>
-
-    <a href="#presentation" class="button">Découvrir CLÉO</a>
-  </main>
-
-  <footer id="presentation">
-    © 2026 CLÉO – Tous droits réservés
-  </footer>
-
-</body>
-</html>
-
-<section style="text-align:center; background:white; padding:30px; margin:30px auto; max-width:750px; border-radius:15px;">
-  <h2>Découvrez CLÉO Premium</h2>
- 
-  
-  <p>Profitez de toutes les possibilités de votre assistant personnel.</p>
-  <h3>9,99 € / mois</h3>
-  <p>Sans engagement – Résiliation à tout moment</p>
-  <button onclick="alert('CLÉO Premium arrive bientôt !')">Passer à Premium</button>
-</section>
-
-
