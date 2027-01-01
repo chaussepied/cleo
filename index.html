@@ -197,7 +197,7 @@ footer {
 </footer>
 
 <script>
-function envoyer() {
+async function envoyer() {
   const champ = document.getElementById("question");
   const chat = document.getElementById("chat");
   const question = champ.value.trim();
@@ -207,12 +207,26 @@ function envoyer() {
     return;
   }
 
-  chat.innerHTML =
-    "<strong>Vous :</strong> " + question +
-    "<br><br><strong>CLÉO :</strong> Merci pour votre question ! " +
-    "La connexion à l'intelligence artificielle sera bientôt disponible.";
-
+  chat.innerHTML += "<p><strong>Vous :</strong> " + question + "</p>";
   champ.value = "";
+
+  const ligne = document.createElement("p");
+  ligne.innerHTML = "<strong>CLÉO :</strong> Je réfléchis...";
+  chat.appendChild(ligne);
+
+  try {
+    const reponse = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: question })
+    });
+
+    const data = await reponse.json();
+    ligne.innerHTML = "<strong>CLÉO :</strong> " +
+      (data.answer || data.error || "Aucune réponse reçue.");
+  } catch (erreur) {
+    ligne.innerHTML = "<strong>CLÉO :</strong> Impossible de contacter le serveur.";
+  }
 }
 </script>
 
