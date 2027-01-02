@@ -223,7 +223,7 @@ async function envoyer() {
 
     const data = await reponse.json();
     ligne.innerHTML = "<strong>CLÉO :</strong> " +
-      (data.answer || data.error || "Aucune réponse reçue.");
+      (data.answer || data.error || "Aucune réponse reçue.").replace(/\\\*\*(.*?)\\\*\*/g, "<strong>$1</strong>").replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
   } catch (erreur) {
     ligne.innerHTML = "<strong>CLÉO :</strong> Impossible de contacter le serveur.";
   }
