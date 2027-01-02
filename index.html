@@ -271,7 +271,7 @@ async function envoyer() {
 
    const data = await reponse.json();
 const texte = data.answer || data.error || "Aucune réponse reçue.";
-    const html = marked.parse(texte);
+    const html = marked.parse(texte.replace(/\n/g, "\n\n"));
 ligne.innerHTML = "<strong>CLÉO :</strong> " + html;
   } catch (erreur) {
     ligne.innerHTML = "<strong>CLÉO :</strong> Impossible de contacter le serveur.";
