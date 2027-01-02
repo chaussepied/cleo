@@ -242,6 +242,7 @@ footer {
 </footer>
 
 <script>
+  marked.setOptions({ gfm: true });
 async function envoyer() {
   const champ = document.getElementById("question");
   const chat = document.getElementById("chat");
