@@ -221,9 +221,9 @@ async function envoyer() {
       body: JSON.stringify({ question: question })
     });
 
-    const data = await reponse.json();
-    ligne.innerHTML = "<strong>CLÉO :</strong> " +
-      (data.answer || data.error || "Aucune réponse reçue.").replace(/\\\*\*(.*?)\\\*\*/g, "<strong>$1</strong>").replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+   const data = await reponse.json();
+const texte = data.answer || data.error || "Aucune réponse reçue.";
+     ligne.innerHTML = "<strong>CLÉO :</strong> " + texte.replace(/\n/g, "<br>");
   } catch (erreur) {
     ligne.innerHTML = "<strong>CLÉO :</strong> Impossible de contacter le serveur.";
   }
